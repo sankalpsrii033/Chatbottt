@@ -1091,12 +1091,12 @@
                 },
                 'google/gemma-4-31b:free': {
                     name: 'Gemma 4 31B',
-                    specialty: 'creative',
+                    specialty: 'casual',
                     color: '#f7768e'
                 },
                 'nvidia/nemotron-nano-12b-v2-vl:free': {
                     name: 'Nemotron Nano',
-                    specialty: 'casual',
+                    specialty: 'creative',
                     color: '#ffcb6b'
                 },
                 'cohere/north-mini-code:free': {
@@ -1241,7 +1241,7 @@
                 ];
                 for (const pattern of creativePatterns) {
                     if (pattern.test(lower)) {
-                        return 'google/gemma-4-31b:free';
+                        return 'nvidia/nemotron-nano-12b-v2-vl:free';
                     }
                 }
 
@@ -1254,12 +1254,12 @@
                 const isShortAndCasual = lower.length < 60;
                 for (const pattern of casualPatterns) {
                     if (pattern.test(lower) && isShortAndCasual) {
-                        return 'nvidia/nemotron-nano-12b-v2-vl:free';
+                        return 'google/gemma-4-31b:free';
                     }
                 }
                 if (isShortAndCasual && /^[a-z\s\?\!\.\,]{1,50}$/i.test(lower) && !/\b(code|math|explain|analyze|reason|solve)\b/i
                     .test(lower)) {
-                    return 'nvidia/nemotron-nano-12b-v2-vl:free';
+                    return 'google/gemma-4-31b:free';
                 }
 
                 // General knowledge / summaries / explanation → Laguna
